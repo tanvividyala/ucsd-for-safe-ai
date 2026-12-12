@@ -64,7 +64,8 @@ main:focus { outline: none; }
 .skip:focus { left: 16px; }
 
 /* Header */
-.first-screen { display: flex; flex-direction: column; min-height: 85vh; min-height: 85svh; }
+/* Tall enough that only the next section's top padding shows on load */
+.first-screen { display: flex; flex-direction: column; min-height: calc(100vh - var(--section-space) + 8px); min-height: calc(100svh - var(--section-space) + 8px); }
 
 .site-header { border-bottom: var(--border); }
 .header-row {
@@ -182,12 +183,12 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 .quote-band {
   background: var(--yellow);
   border-block: var(--border);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
-.quote-row { display: flex; align-items: center; gap: 19px; min-height: 51px; }
-.quote-label { font: 800 12px var(--display); letter-spacing: 0.04em; white-space: nowrap; }
-.ticker { flex: 1; min-width: 0; overflow: hidden; padding: 12px 0; }
+.quote-row { display: flex; align-items: center; gap: 19px; min-height: 64px; }
+.quote-label { font: 800 13.5px var(--display); letter-spacing: 0.04em; white-space: nowrap; }
+.ticker { flex: 1; min-width: 0; overflow: hidden; padding: 18px 0; }
 .ticker:focus-visible { outline-offset: -3px; }
 .ticker-track { display: flex; width: max-content; }
 .ticker-list { display: flex; list-style: none; }
