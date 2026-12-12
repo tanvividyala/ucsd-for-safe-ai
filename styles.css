@@ -336,8 +336,6 @@ html:not(.js) .faq-item button::after { content: none; }
   a.button:hover, .nav-button:hover, .ticker-toggle:hover { translate: 0 -3px; }
   a.button:active, .nav-button:active, .ticker-toggle:active { translate: 0 0; }
   .button-row a.button:hover { box-shadow: 0 5px 0 var(--yellow); }
-  .brand-mark { transition: rotate .3s var(--ease), scale .3s var(--ease); }
-  .brand:hover .brand-mark { rotate: -8deg; scale: 1.1; }
   .primary-nav a:not(.nav-button) { background: linear-gradient(var(--accent), var(--accent)) left calc(100% - 9px) / 0 2px no-repeat; transition: background-size .25s var(--ease); }
   .primary-nav a:not(.nav-button):hover { text-decoration: none; background-size: 100% 2px; }
 }
