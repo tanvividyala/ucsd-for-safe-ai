@@ -78,3 +78,24 @@ window.addEventListener('resize', () => {
 });
 
 document.fonts.ready.then(buildTicker);
+
+// Scroll reveal: content fades up the first time it enters the screen
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const targets = document.querySelectorAll(
+    '.section > .wrap > :not(.grid, .timeline, .about-columns, .faq-columns), ' +
+    '.about-columns > *, .faq-columns > *, .grid > *, .timeline > li'
+  );
+  const observer = new IntersectionObserver((entries) => {
+    let order = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.style.setProperty('--delay', `${order++ * 0.09}s`); // stagger neighbours
+      target.classList.replace('reveal', 'is-in');
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const target of targets) {
+    target.classList.add('reveal');
+    observer.observe(target);
+  }
+}

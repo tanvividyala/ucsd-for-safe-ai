@@ -15,6 +15,7 @@
 
   --gutter: 70px;
   --section-space: 77px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
   --content: 1140px;
 }
 
@@ -73,7 +74,7 @@ main:focus { outline: none; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-height: 58px;
+  min-height: 72px;
 }
 
 .brand {
@@ -113,6 +114,7 @@ main:focus { outline: none; }
 .hero-columns { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .hero h1 { font-size: var(--display-size); line-height: 1.02; letter-spacing: -0.035em; }
 .hero h1 span { display: block; white-space: nowrap; }
+.hero h1 span:nth-child(2) { width: fit-content; background: linear-gradient(var(--yellow), var(--yellow)) 0 88% / 100% 0.32em no-repeat; }
 /* The subtitle is exactly as wide as the heading */
 .hero-text { width: fit-content; max-width: 100%; }
 .hero .lead { width: 0; min-width: 100%; margin-top: 26px; font-size: calc(var(--display-size) * 0.27); }
@@ -255,6 +257,9 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 }
 .card:hover, .card:focus-within { background: var(--yellow); }
 .card h3 { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+/* Bill names get the same underline as the hero. It turns light when the card turns yellow. */
+.hl { background: linear-gradient(var(--hl, var(--yellow)), var(--hl, var(--yellow))) 0 88% / 100% 0.32em no-repeat; }
+.card:hover .hl, .card:focus-within .hl { --hl: var(--card); }
 .card ul { padding-left: 16px; }
 .card li { margin-bottom: 5px; }
 .sponsor { font-weight: 600; }
@@ -313,6 +318,37 @@ html:not(.js) .faq-item button::after { content: none; }
 .disclaimer { max-width: 512px; margin-top: 19px; font-size: 12px; }
 .footer-contact a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
 
+/* Motion: an underline in the hero, reveals on scroll, lifts on hover */
+@media (prefers-reduced-motion: no-preference) {
+  /* The underline under "faster than ever" draws itself once */
+  .hero h1 span:nth-child(2) { animation: marker 1s cubic-bezier(.6, 0, .2, 1) .45s backwards; }
+
+  /* Sections fade up as they scroll into view (main.js adds the classes) */
+  .reveal { opacity: 0; }
+  .is-in { animation: rise .65s var(--ease) var(--delay, 0s) backwards; }
+  .reveal .hl { background-size: 0% 0.32em; }
+  .is-in .hl { animation: marker 1s cubic-bezier(.6, 0, .2, 1) calc(var(--delay, 0s) + .45s) backwards; }
+  .faq-answer:not([hidden]) { animation: drop .3s var(--ease); }
+
+  /* Hover */
+  .card { transition: translate .2s var(--ease), box-shadow .2s var(--ease), background-color .2s; }
+  .card:hover { translate: -4px -4px; box-shadow: 7px 7px 0 var(--ink); }
+  .button, .nav-button, .ticker-toggle { transition: translate .15s var(--ease), box-shadow .15s var(--ease), background-color .15s, color .15s; }
+  a.button:hover, .nav-button:hover, .ticker-toggle:hover { translate: 0 -3px; }
+  a.button:active, .nav-button:active, .ticker-toggle:active { translate: 0 0; }
+  .button-row a.button:hover { box-shadow: 0 5px 0 var(--yellow); }
+  .brand-mark { transition: rotate .3s var(--ease), scale .3s var(--ease); }
+  .brand:hover .brand-mark { rotate: -8deg; scale: 1.1; }
+  .primary-nav a:not(.nav-button) { background: linear-gradient(var(--accent), var(--accent)) left calc(100% - 9px) / 0 2px no-repeat; transition: background-size .25s var(--ease); }
+  .primary-nav a:not(.nav-button):hover { text-decoration: none; background-size: 100% 2px; }
+}
+
+@keyframes marker { from { background-size: 0% 0.32em; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+@media print { .reveal { opacity: 1; } }
+
 /* Heading and graphic stack when there is no room for both */
 @media (max-width: 899px) {
   .hero-columns { flex-direction: column; align-items: flex-start; }
@@ -343,7 +379,7 @@ html:not(.js) .faq-item button::after { content: none; }
     font-size: 16px;
   }
   .primary-nav .nav-button { justify-content: center; margin-top: 8px; }
-  .header-row { padding-block: 6px; }
+  .header-row { padding-block: 6px; min-height: 66px; }
 
   .hero { padding: 51px 0; }
   .hero { --display-size: 35px; }
