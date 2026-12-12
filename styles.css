@@ -318,16 +318,15 @@ html:not(.js) .faq-item button::after { content: none; }
 .disclaimer { max-width: 512px; margin-top: 19px; font-size: 12px; }
 .footer-contact a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
 
-/* Motion: an underline in the hero, reveals on scroll, lifts on hover */
+/* Motion: an underline in the hero, underlines that draw, lifts on hover */
 @media (prefers-reduced-motion: no-preference) {
   /* The underline under "faster than ever" draws itself once */
   .hero h1 span:nth-child(2) { animation: marker 1s cubic-bezier(.6, 0, .2, 1) .45s backwards; }
 
-  /* Sections fade up as they scroll into view (main.js adds the classes) */
-  .reveal { opacity: 0; }
-  .is-in { animation: rise .65s var(--ease) var(--delay, 0s) backwards; }
-  .reveal .hl { background-size: 0% 0.32em; }
-  .is-in .hl { animation: marker 1s cubic-bezier(.6, 0, .2, 1) calc(var(--delay, 0s) + .45s) backwards; }
+  /* Bill names draw their underline when scrolled into view (main.js adds the classes) */
+  .hl.is-waiting { background-size: 0% 0.32em; }
+  .hl.is-drawn { animation: marker 1s cubic-bezier(.6, 0, .2, 1) .25s backwards; }
+
   .faq-answer:not([hidden]) { animation: drop .3s var(--ease); }
 
   /* Hover */
@@ -344,10 +343,7 @@ html:not(.js) .faq-item button::after { content: none; }
 }
 
 @keyframes marker { from { background-size: 0% 0.32em; } }
-@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
-
-@media print { .reveal { opacity: 1; } }
 
 /* Heading and graphic stack when there is no room for both */
 @media (max-width: 899px) {
