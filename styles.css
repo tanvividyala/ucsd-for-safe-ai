@@ -1,13 +1,13 @@
 /* Tokens from the design system (direction B) */
 :root {
   --paper: #f4efe6;
-  --ink: #132250; /* deep navy from the logo */
+  --ink: #0d1a3d; /* deep navy from the logo */
   --accent: #4166b3; /* steel blue; white text on it */
   --sky: #a2bef9; /* light wave blue; navy text on it */
   --sky-soft: #d6e2fc;
-  --yellow: #ffd23f; /* small highlights only */
+  --yellow: #ffe070; /* small highlights only */
   --card: #fefdf4;
-  --muted: #3c4766;
+  --muted: #343e5c;
 
   --display: 'Inter Tight', system-ui, Arial, sans-serif;
   --text: 'Inter', system-ui, Arial, sans-serif;
@@ -201,7 +201,7 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
   font-weight: 500;
 }
 /* Wider than the page content so the quotes span most of the screen */
-.quote-row { display: flex; align-items: center; gap: 19px; min-height: 64px; max-width: none; padding-inline: 32px; }
+.quote-row { display: flex; align-items: center; gap: 19px; min-height: 64px; max-width: none; padding-inline: clamp(32px, 6vw, 96px); }
 .quote-label { font: 800 13.5px var(--display); letter-spacing: 0.04em; white-space: nowrap; }
 .ticker { flex: 1; min-width: 0; overflow: hidden; padding: 18px 0; }
 .ticker:focus-visible { outline-offset: -3px; }
