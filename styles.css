@@ -1,11 +1,13 @@
 /* Tokens from the design system (direction B) */
 :root {
   --paper: #f4efe6;
-  --ink: #111;
-  --accent: #1c6fff; /* fill only; white text on it */
-  --yellow: #ffd23f; /* fill behind ink text only */
-  --card: #fffdf8;
-  --muted: #4a4640;
+  --ink: #132250; /* deep navy from the logo */
+  --accent: #4166b3; /* steel blue; white text on it */
+  --sky: #a2bef9; /* light wave blue; navy text on it */
+  --sky-soft: #d6e2fc;
+  --yellow: #ffd23f; /* small highlights only */
+  --card: #fefdf4;
+  --muted: #3c4766;
 
   --display: 'Inter Tight', system-ui, Arial, sans-serif;
   --text: 'Inter', system-ui, Arial, sans-serif;
@@ -65,8 +67,8 @@ main:focus { outline: none; }
 .skip:focus { left: 16px; }
 
 /* Header */
-/* Tall enough that only the next section's top padding shows on load */
-.first-screen { display: flex; flex-direction: column; min-height: calc(100vh - var(--section-space) + 8px); min-height: calc(100svh - var(--section-space) + 8px); }
+/* The quote band ends right at the bottom of the screen on load */
+.first-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 
 .site-header { border-bottom: var(--border); }
 .header-row {
@@ -110,7 +112,17 @@ main:focus { outline: none; }
 /* Hero */
 .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 70px 0; }
 .hero .wrap { width: 100%; }
-.hero { --display-size: clamp(40px, 5.6vw, 72px); }
+.hero { --display-size: clamp(40px, 5.6vw, 72px); position: relative; }
+/* Soft waves along the bottom of the hero */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px; /* overlaps the band by a pixel so no seam shows */
+  height: 105px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='72'%3E%3Cpath d='M0 42C40 14 80 14 120 42S200 70 240 42V72H0Z' fill='%23a2bef9'/%3E%3C/svg%3E") repeat-x 120px 100% / 240px 72px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='104'%3E%3Cpath d='M0 48C70 14 130 14 200 48S330 82 400 48V104H0Z' fill='%23d6e2fc'/%3E%3C/svg%3E") repeat-x 0 100% / 400px 104px;
+  pointer-events: none;
+}
+.hero > .wrap { position: relative; z-index: 1; }
 .hero-columns { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .hero h1 { font-size: var(--display-size); line-height: 1.02; letter-spacing: -0.035em; }
 .hero h1 span { display: block; white-space: nowrap; }
@@ -183,12 +195,13 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 
 /* Quote band */
 .quote-band {
-  background: var(--yellow);
-  border-block: var(--border);
+  position: relative;
+  background: var(--sky);
   font-size: 14px;
   font-weight: 500;
 }
-.quote-row { display: flex; align-items: center; gap: 19px; min-height: 64px; }
+/* Wider than the page content so the quotes span most of the screen */
+.quote-row { display: flex; align-items: center; gap: 19px; min-height: 64px; max-width: none; padding-inline: 32px; }
 .quote-label { font: 800 13.5px var(--display); letter-spacing: 0.04em; white-space: nowrap; }
 .ticker { flex: 1; min-width: 0; overflow: hidden; padding: 18px 0; }
 .ticker:focus-visible { outline-offset: -3px; }
@@ -208,7 +221,7 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
   min-width: 68px;
   min-height: 44px;
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--sky);
   border: 0;
   border-radius: var(--radius);
   font-size: 12px;
@@ -217,14 +230,26 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 
 /* Sections */
 .section { padding: var(--section-space) 0; }
-.section + .section { border-top: var(--border); }
+/* Wavy divider between sections */
+.section + .section { position: relative; }
+.section + .section::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 6C8 0 16 0 24 6S40 12 48 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 6C8 0 16 0 24 6S40 12 48 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 12px;
+}
 .section h2 { font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 19px; }
 .section h2.h2--large { font-size: 51px; }
 
 .tag {
   display: inline-block;
   align-self: flex-start;
-  background: var(--yellow);
+  background: var(--sky);
   border: var(--border);
   padding: 6px 10px;
   font: 800 12px/1.2 var(--display);
@@ -255,11 +280,10 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
   border: var(--border);
   border-radius: var(--radius);
 }
-.card:hover, .card:focus-within { background: var(--yellow); }
+.card:hover, .card:focus-within { background: var(--sky-soft); }
 .card h3 { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
-/* Bill names get the same underline as the hero. It turns light when the card turns yellow. */
-.hl { background: linear-gradient(var(--hl, var(--yellow)), var(--hl, var(--yellow))) 0 88% / 100% 0.32em no-repeat; }
-.card:hover .hl, .card:focus-within .hl { --hl: var(--card); }
+/* Bill names get the same underline as the hero */
+.hl { background: linear-gradient(var(--yellow), var(--yellow)) 0 88% / 100% 0.32em no-repeat; }
 .card ul { padding-left: 16px; }
 .card li { margin-bottom: 5px; }
 .sponsor { font-weight: 600; }
@@ -308,7 +332,19 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 html:not(.js) .faq-item button::after { content: none; }
 
 /* Footer: the only dark block */
-.site-footer { background: var(--ink); color: var(--paper); padding: var(--section-space) 0 38px; }
+.site-footer { position: relative; background: var(--ink); color: var(--paper); padding: var(--section-space) 0 38px; }
+/* The footer's top edge is a wave */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14'%3E%3Cpath d='M0 8C12 2 24 2 36 8S60 14 72 8V14H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 72px 14px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14'%3E%3Cpath d='M0 8C12 2 24 2 36 8S60 14 72 8V14H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 72px 14px;
+}
 .site-footer :focus-visible { outline-color: var(--paper); }
 .footer-columns { display: flex; gap: 51px; align-items: flex-start; }
 .footer-about { flex: 1.4; }
