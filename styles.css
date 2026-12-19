@@ -261,16 +261,16 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 .section-intro { margin-top: 16px; }
 .section-intro--narrow { max-width: 624px; }
 
+/* The About section gets extra room above and below */
+#about { padding-block: calc(var(--section-space) * 1.6); }
 .about-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 51px; align-items: start; }
 .about-text { padding-top: 45px; }
 
 /* Cards */
 .grid { display: grid; gap: 19px; margin-top: 32px; }
 .grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* Three cards on top, two equal halves below */
-.grid--three { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.grid--three > * { grid-column: span 2; }
-.grid--three > :nth-child(n + 4) { grid-column: span 3; }
+/* Four cards in two even rows */
+.grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
   display: flex;
   flex-direction: column;
@@ -287,7 +287,7 @@ a.button:hover, .card a.button:hover { background: var(--ink); color: var(--pape
 .card ul { padding-left: 16px; }
 .card li { margin-bottom: 5px; }
 .sponsor { font-weight: 600; }
-.card-action { margin-top: auto; }
+.card-action { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
 /* Timeline */
 .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; margin-top: 38px; list-style: none; }
@@ -388,9 +388,6 @@ html:not(.js) .faq-item button::after { content: none; }
 /* Tablet */
 @media (max-width: 1023px) {
   :root { --gutter: 35px; }
-  .grid--three { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .grid--three > :nth-child(n) { grid-column: span 2; }
-  .grid--three > :last-child { grid-column: 2 / span 2; }
 }
 
 /* Mobile */
@@ -418,7 +415,6 @@ html:not(.js) .faq-item button::after { content: none; }
 
   .section h2, .section h2.h2--large { font-size: 26px; }
 
-  .grid--three > :nth-child(n), .grid--three > :last-child { grid-column: auto; }
   .about-columns, .grid--two, .grid--three, .timeline, .link-groups { grid-template-columns: minmax(0, 1fr); }
   .about-columns { gap: 19px; }
   .about-text { padding-top: 0; }
